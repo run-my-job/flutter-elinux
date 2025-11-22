@@ -1,12 +1,10 @@
 name: Analysis
 
-on:
-  push:
-  pull_request:
+on: push
 
 jobs:
   analysis:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v3
 
@@ -21,7 +19,8 @@ jobs:
         run: flutter/bin/flutter pub get
 
       - name: Verify formatting
-        run: flutter/bin/dart format --output=none --set-exit-if-changed lib packages
+        run: flutter/bin/dart format --output=none --set-exit-if-changed lib 
+          packages
 
       - name: Analyze project source
         run: flutter/bin/dart analyze --fatal-warnings lib
